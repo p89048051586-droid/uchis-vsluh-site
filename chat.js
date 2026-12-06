@@ -86,7 +86,7 @@
     return fetch(WEBHOOK, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: text, userId: getUserId() }),
+      body: JSON.stringify({ query: text, userId: getUserId(), userid: getUserId() }),
       signal: ctrl.signal
     }).then(function (res) {
       return res.text().then(function (raw) {
