@@ -28,11 +28,18 @@
     var text = String(raw || "").replace(/^\uFEFF/, "").trim();
     if (!text) return "";
     try {
-      var data = JSON.parse(text);
+      var data;
+      try {
+        data = JSON.parse(text);
+      } catch (e1) {
+        data = JSON.parse(text.replace(/\r?\n/g, "\\n").replace(/\t/g, " "));
+      }
       var value = (data && (data.reply || data.answer)) || (typeof data === "string" ? data : "");
-      value = String(value).trim();
+      value = String(value).replace(/\s+[—–]\s+/g, ", ").trim();
       return value || text;
     } catch (e) {
+      var m = text.match(/"reply"\s*:\s*"([\s\S]*?)"\s*,\s*"answer"/);
+      if (m) return m[1].replace(/\s+[—–]\s+/g, ", ").trim();
       return text;
     }
   }
